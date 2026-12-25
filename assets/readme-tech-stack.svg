@@ -103,4 +103,13 @@
     <rect x="764" y="192" width="76" height="20" rx="10" fill="#112A36" stroke="#1E5B75" stroke-width="1" />
     <text x="802" y="205" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.4" letter-spacing="0.5">AUDIO I/O</text>
     <text x="464" y="240" fill="#EEEFF4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">hound &amp; rodio</text>
+    <text x="464" y="260" fill="#9DA3B4" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="11">Penulisan WAV dan pemutaran audio</text>
+
     
+    <rect x="-240" y="300" width="240" height="2" fill="url(#techScan)">
+      <animate attributeName="x" values="-240;880" dur="5.8s" repeatCount="indefinite" />
+    </rect>
+  </g>
+
+  <rect x="0.5" y="0.5" width="879" height="301" rx="14" fill="none" stroke="#2B2E38" stroke-width="1" />
+</svg>
