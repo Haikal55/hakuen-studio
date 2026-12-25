@@ -8,6 +8,7 @@
   <a href="#fitur">Fitur</a> &nbsp;&middot;&nbsp;
   <a href="#alur-kerja">Alur Kerja</a> &nbsp;&middot;&nbsp;
   <a href="#kecepatan-dan-efisiensi">Performa</a> &nbsp;&middot;&nbsp;
+  <a href="#unduh-model">Model</a> &nbsp;&middot;&nbsp;
   <a href="#berkas-runtime">Runtime</a> &nbsp;&middot;&nbsp;
   <a href="#menjalankan-aplikasi">Menjalankan</a> &nbsp;&middot;&nbsp;
   <a href="#build-windows-dari-wsl">Build</a> &nbsp;&middot;&nbsp;
@@ -83,6 +84,34 @@ rasio = waktu_render / durasi_audio
 ```
 
 Rasio di bawah `1.0` berarti render selesai lebih cepat daripada durasi audionya.
+
+</details>
+
+<a id="unduh-model"></a>
+
+## Unduh Model & Voice
+
+<p align="center">
+  <a href="https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx"><img src="assets/dl-kokoro-model.svg" alt="Unduh kokoro-v1.0.onnx" width="49%" /></a>
+  <a href="https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"><img src="assets/dl-kokoro-voices.svg" alt="Unduh voices-v1.0.bin" width="49%" /></a>
+</p>
+
+<p align="center">
+  <a href="https://huggingface.co/hexgrad/Kokoro-82M"><img src="assets/dl-hf-repo.svg" alt="Buka hexgrad/Kokoro-82M di Hugging Face" width="99%" /></a>
+</p>
+
+<details>
+<summary><strong>Tautan teks langsung dan catatan sumber</strong></summary>
+
+| Berkas / Repositori | Sumber | Tautan |
+| --- | --- | --- |
+| `kokoro-v1.0.onnx` | GitHub Releases (`thewh1teagle/kokoro-onnx`) | https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx |
+| `voices-v1.0.bin` | GitHub Releases (`thewh1teagle/kokoro-onnx`) | https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin |
+| Halaman rilis `model-files-v1.0` | GitHub Releases (`thewh1teagle/kokoro-onnx`) | https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 |
+| `hexgrad/Kokoro-82M` | Hugging Face (model PyTorch asal) | https://huggingface.co/hexgrad/Kokoro-82M |
+| `onnx-community/Kokoro-82M-v1.0-ONNX` | Hugging Face (format terpisah untuk Transformers.js, bukan `voices-v1.0.bin`) | https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX |
+
+Setelah kedua berkas diunduh, buka halaman **Engine** di Hakuen Studio lalu pilih lokasi `kokoro-v1.0.onnx` dan `voices-v1.0.bin`.
 
 </details>
 
