@@ -90,25 +90,27 @@ Rasio di bawah `1.0` berarti render selesai lebih cepat daripada durasi audionya
 
 ## Berkas runtime
 
-Hakuen Studio membutuhkan berkas berikut untuk membuat audio:
+<p align="center">
+  <img src="assets/readme-runtime.svg" alt="Struktur berkas runtime Hakuen Studio" width="100%" />
+</p>
 
-```text
-<folder-rilis>/
-├── hakuen-studio.exe
-├── hakuen_settings.cfg                 # dibuat/disimpan di samping executable
-├── onnxruntime.dll
-├── onnxruntime_providers_shared.dll
-└── runtime/
-    └── espeak-ng/
-        ├── espeak-ng.dll
-        └── espeak-ng-data/
+<details>
+<summary><strong>Rincian fungsi tiap berkas</strong></summary>
 
-<lokasi-model>/
-├── kokoro-v1.0.onnx                    # model Kokoro
-└── voices-v1.0.bin                     # arsip voice embedding
-```
+| Berkas / Folder | Lokasi | Peran |
+| --- | --- | --- |
+| `hakuen-studio.exe` | `<folder-rilis>/` | Executable aplikasi |
+| `hakuen_settings.cfg` | `<folder-rilis>/` | Pengaturan lokal di samping executable |
+| `onnxruntime.dll` | `<folder-rilis>/` | Library inti ONNX Runtime |
+| `onnxruntime_providers_shared.dll` | `<folder-rilis>/` | Shared provider DLL ONNX Runtime |
+| `runtime/espeak-ng/espeak-ng.dll` | `<folder-rilis>/` | Runtime fonemisasi Windows |
+| `runtime/espeak-ng/espeak-ng-data/` | `<folder-rilis>/` | Data bahasa eSpeak NG |
+| `kokoro-v1.0.onnx` | `<lokasi-model>/` | Model Kokoro (tidak disertakan di repository) |
+| `voices-v1.0.bin` | `<lokasi-model>/` | Arsip voice embedding (tidak disertakan di repository) |
 
-- Model dan voice embedding tidak disertakan dalam repository. Pilih lokasinya dari halaman **Engine** jika tidak berada di folder kerja aplikasi.
+</details>
+
+- Pilih lokasi model dari halaman **Engine** jika tidak berada di folder kerja aplikasi.
 - Secara default, file WAV disimpan ke `Documents/hakuen-studio`. Folder dibuat otomatis saat render pertama. Folder keluaran yang sudah dipilih secara manual tetap digunakan.
 - Tema baru memakai aksen biru. Pilihan tema yang sudah tersimpan tetap dipertahankan saat aplikasi diperbarui.
 
