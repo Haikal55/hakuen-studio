@@ -1,0 +1,17 @@
+[package]
+name = "hakuen-studio"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+eframe = "0.29"
+egui_glow = "0.29"
+glow = "0.14"
+ort = { version = "2.0.0-rc.15", default-features = false, features = ["load-dynamic"] }
+hound = "3.5"
+rodio = "0.19"
+rfd = "0.15"
+zip = "2.2"
+anyhow = "1.0"
+libloading = "0.9"
+raw-window-handle = "0.6"

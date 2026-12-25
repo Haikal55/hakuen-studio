@@ -1,0 +1,32 @@
+# Rust build artifacts
+/target/
+/dist/
+
+# Local models and voice data
+*.onnx
+voices-v1.0.bin
+
+# Runtime binaries downloaded for local packaging
+/runtime/espeak-ng/
+/onnxruntime.dll
+/onnxruntime_providers_shared.dll
+
+# Generated audio and local preferences
+*.wav
+*_settings.cfg
+
+# Compiled Windows binaries and debug output
+*.exe
+*.dll
+*.pdb
+*.ilk
+*.exp
+
+# Windows and editor artifacts
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.bak
+*.tmp
+*.log
+*.stackdump
