@@ -1,25 +1,69 @@
-# Hakuen Studio
+<a id="top"></a>
+
+<p align="center">
+  <img src="assets/readme-hero.svg" alt="Hakuen Studio — Local Kokoro ONNX Text-to-Speech" width="100%" />
+</p>
+
+<p align="center">
+  <a href="#fitur">Fitur</a> &nbsp;&middot;&nbsp;
+  <a href="#alur-kerja">Alur Kerja</a> &nbsp;&middot;&nbsp;
+  <a href="#kecepatan-dan-efisiensi">Performa</a> &nbsp;&middot;&nbsp;
+  <a href="#berkas-runtime">Runtime</a> &nbsp;&middot;&nbsp;
+  <a href="#menjalankan-aplikasi">Menjalankan</a> &nbsp;&middot;&nbsp;
+  <a href="#build-windows-dari-wsl">Build</a> &nbsp;&middot;&nbsp;
+  <a href="#membuat-installer-windows">Installer</a> &nbsp;&middot;&nbsp;
+  <a href="#teknologi">Teknologi</a>
+</p>
+
+---
 
 Hakuen Studio adalah aplikasi desktop text-to-speech lokal berbasis Rust. Aplikasi memakai model Kokoro dalam format ONNX untuk membuat suara, serta eSpeak NG untuk mengubah teks menjadi fonem.
 
 Pemrosesan berjalan di komputer pengguna. Teks tidak perlu dikirim ke layanan TTS online.
 
+<a id="fitur"></a>
+
 ## Fitur
 
-- 54 pilihan voice Kokoro dalam 8 bahasa: English (US/UK), Japanese, Mandarin, Spanish, French, Hindi, Italian, dan Portuguese Brasil.
-- Pengaturan kecepatan suara dari 0,7× hingga 1,4× dan jeda antar kalimat.
-- Jeda berbeda untuk koma, titik koma, titik dua, titik, tanda tanya, dan tanda seru; tanda baca ikut diteruskan sebagai petunjuk prosodi ke model.
-- Pemisahan teks per kalimat dan baris baru untuk pemrosesan bertahap.
-- Ekspor audio WAV mono, 24 kHz, PCM 16-bit.
-- Pemutar audio, riwayat hasil, serta pilihan folder dan nama file keluaran.
-- Tema, aksen warna, gaya ikon, dan pengaturan editor.
-- Pemeriksaan model, voice embedding, ONNX Runtime, dan eSpeak NG di halaman Engine.
+| Area | Ringkasan |
+| --- | --- |
+| Voice Library | 54 pilihan voice Kokoro dalam 8 kelompok bahasa |
+| Prosodi & Tempo | Laju bicara `0,7×` hingga `1,4×`, jeda antar kalimat, dan jeda berbeda per tanda baca |
+| Segmentasi | Pemisahan teks per kalimat dan baris baru untuk pemrosesan bertahap |
+| Ekspor Audio | WAV mono, 24 kHz, PCM 16-bit |
+| Player & Riwayat | Pemutar audio lokal, riwayat hasil, serta pilihan folder dan nama file keluaran |
+| Tampilan | Tema, aksen warna, gaya ikon, dan pengaturan editor |
+| Diagnostik Engine | Pemeriksaan model, voice embedding, ONNX Runtime, dan eSpeak NG di halaman Engine |
+
+<details>
+<summary><strong>Daftar 8 kelompok bahasa dan perilaku tanda baca</strong></summary>
+
+- **Bahasa (54 voice Kokoro):** English (US/UK), Japanese, Mandarin, Spanish, French, Hindi, Italian, dan Portuguese Brasil.
+- **Tanda baca:** jeda berbeda diterapkan untuk koma (`,`), titik koma (`;`), titik dua (`:`), titik (`.`), tanda tanya (`?`), dan tanda seru (`!`); tanda baca ikut diteruskan sebagai petunjuk prosodi ke model.
+
+</details>
+
+<a id="alur-kerja"></a>
+
+## Alur Kerja
+
+<p align="center">
+  <img src="assets/readme-pipeline.svg" alt="Alur pemrosesan lokal Hakuen Studio" width="100%" />
+</p>
+
+<a id="kecepatan-dan-efisiensi"></a>
 
 ## Kecepatan dan efisiensi
 
-Hakuen Studio menjalankan inferensi ONNX secara lokal dengan konfigurasi 4 thread intra-op. Proses render berada di thread terpisah, jadi jendela aplikasi tetap bisa digunakan saat audio dibuat. Environment ONNX dipakai kembali antar-render, sementara sesi model dibuat untuk setiap pekerjaan render.
+Hakuen Studio menjalankan inferensi ONNX secara lokal dengan konfigurasi **4 thread intra-op**. Proses render berada di thread terpisah, jadi jendela aplikasi tetap bisa digunakan saat audio dibuat. Environment ONNX dipakai kembali antar-render, sementara sesi model dibuat untuk setiap pekerjaan render.
 
-Waktu render tidak sama pada setiap komputer. Hasilnya dipengaruhi oleh prosesor, ukuran teks, jumlah kalimat, panjang audio, dan waktu yang diperlukan untuk memuat model. Karena belum ada benchmark terukur pada banyak perangkat, proyek ini tidak mengklaim angka seperti “sekian kali lebih cepat” atau selalu lebih cepat daripada layanan lain.
+Waktu render tidak sama pada setiap komputer. Hasilnya dipengaruhi oleh prosesor, ukuran teks, jumlah kalimat, panjang audio, dan waktu yang diperlukan untuk memuat model. Karena belum ada benchmark terukur pada banyak perangkat, proyek ini tidak mengklaim angka seperti "sekian kali lebih cepat" atau selalu lebih cepat daripada layanan lain.
+
+> [!NOTE]
+> Pengaturan `0,7×`–`1,4×` mengubah laju bicara hasil audio; itu bukan ukuran kecepatan proses render.
+
+<details open>
+<summary><strong>Perbandingan cara kerja</strong></summary>
 
 | Cara kerja | Kelebihan | Hal yang memengaruhi waktu |
 | --- | --- | --- |
@@ -27,32 +71,62 @@ Waktu render tidak sama pada setiap komputer. Hasilnya dipengaruhi oleh prosesor
 | eSpeak NG langsung | Ringan untuk penggunaan dasar dan fonemisasi. | Menghasilkan suara dengan engine eSpeak, bukan model suara Kokoro. |
 | TTS online | Layanan dapat memakai server jarak jauh untuk inferensi. | Koneksi internet, antrean layanan, dan batas penggunaan penyedia. |
 
-> Pengaturan 0,7×–1,4× mengubah laju bicara hasil audio; itu bukan ukuran kecepatan proses render.
+</details>
 
-Untuk membandingkan perangkat secara adil, gunakan teks, voice, dan pengaturan yang sama. Catat waktu render dan durasi audio yang ditampilkan aplikasi. Rasio waktu render terhadap durasi audio di bawah 1 berarti render selesai lebih cepat daripada durasi audionya.
+<details>
+<summary><strong>Cara mengukur rasio render secara adil</strong></summary>
+
+Gunakan teks, voice, dan pengaturan yang sama di setiap pengujian. Catat waktu render dan durasi audio yang ditampilkan aplikasi:
+
+```text
+rasio = waktu_render / durasi_audio
+```
+
+Rasio di bawah `1.0` berarti render selesai lebih cepat daripada durasi audionya.
+
+</details>
+
+<a id="berkas-runtime"></a>
 
 ## Berkas runtime
 
 Hakuen Studio membutuhkan berkas berikut untuk membuat audio:
 
-- `kokoro-v1.0.onnx` — model Kokoro.
-- `voices-v1.0.bin` — arsip voice embedding.
-- `onnxruntime.dll` dan `onnxruntime_providers_shared.dll` — letakkan di folder yang sama dengan executable.
-- `runtime/espeak-ng/espeak-ng.dll` dan folder `runtime/espeak-ng/espeak-ng-data` — runtime fonemisasi di Windows.
+```text
+<folder-rilis>/
+├── hakuen-studio.exe
+├── hakuen_settings.cfg                 # dibuat/disimpan di samping executable
+├── onnxruntime.dll
+├── onnxruntime_providers_shared.dll
+└── runtime/
+    └── espeak-ng/
+        ├── espeak-ng.dll
+        └── espeak-ng-data/
 
-Model dan voice embedding tidak disertakan dalam repository. Pilih lokasinya dari halaman Engine jika tidak berada di folder kerja aplikasi. Aplikasi menyimpan pengaturan lokal ke `hakuen_settings.cfg` di samping executable.
+<lokasi-model>/
+├── kokoro-v1.0.onnx                    # model Kokoro
+└── voices-v1.0.bin                     # arsip voice embedding
+```
 
-Secara default, file WAV disimpan ke `Documents/hakuen-studio`. Folder dibuat otomatis saat render pertama. Folder keluaran yang sudah dipilih secara manual tetap digunakan.
+- Model dan voice embedding tidak disertakan dalam repository. Pilih lokasinya dari halaman **Engine** jika tidak berada di folder kerja aplikasi.
+- Secara default, file WAV disimpan ke `Documents/hakuen-studio`. Folder dibuat otomatis saat render pertama. Folder keluaran yang sudah dipilih secara manual tetap digunakan.
+- Tema baru memakai aksen biru. Pilihan tema yang sudah tersimpan tetap dipertahankan saat aplikasi diperbarui.
 
-Tema baru memakai aksen biru. Pilihan tema yang sudah tersimpan tetap dipertahankan saat aplikasi diperbarui.
+<a id="menjalankan-aplikasi"></a>
 
 ## Menjalankan aplikasi
 
-Jalankan `hakuen-studio.exe` dari folder rilis yang berisi DLL ONNX dan folder `runtime`.
+1. Jalankan `hakuen-studio.exe` dari folder rilis yang berisi DLL ONNX dan folder `runtime`.
+2. Pastikan `kokoro-v1.0.onnx` dan `voices-v1.0.bin` terdeteksi di halaman **Engine**.
+3. Pilih voice, masukkan teks, lalu tekan **Generate Audio**.
+4. File WAV tersimpan ke folder keluaran yang dipilih.
 
-Setelah dibuka, pastikan model ONNX dan file voice embedding ditemukan pada halaman Engine. Pilih voice, masukkan teks, lalu tekan **Generate Audio**. File WAV disimpan ke folder keluaran yang dipilih.
+<a id="build-windows-dari-wsl"></a>
 
 ## Build Windows dari WSL
+
+<details>
+<summary><strong>Tampilkan instruksi build (x86_64-pc-windows-gnu)</strong></summary>
 
 Siapkan Rust target Windows GNU dan toolchain MinGW-w64, termasuk `x86_64-w64-mingw32-windres` yang digunakan untuk menanam ikon aplikasi. Setelah itu jalankan:
 
@@ -67,9 +141,17 @@ Executable dibuat di:
 target/x86_64-pc-windows-gnu/release/hakuen-studio.exe
 ```
 
-Build hanya menghasilkan executable. Salin DLL ONNX dan folder `runtime` ke folder rilis agar fitur render tersedia.
+> [!IMPORTANT]
+> Build hanya menghasilkan executable. Salin DLL ONNX dan folder `runtime` ke folder rilis agar fitur render tersedia.
+
+</details>
+
+<a id="membuat-installer-windows"></a>
 
 ## Membuat installer Windows
+
+<details>
+<summary><strong>Tampilkan instruksi Inno Setup</strong></summary>
 
 Skrip Inno Setup ada di `installer/HakuenStudio.iss`. Setelah Inno Setup terpasang dan build Windows serta runtime tersedia, jalankan dari PowerShell di folder proyek:
 
@@ -79,10 +161,20 @@ ISCC.exe installer\HakuenStudio.iss
 
 Installer dibuat di `dist/HakuenStudio-Setup-0.1.0-x64.exe`. Installer memasang aplikasi untuk pengguna saat ini, membuat shortcut Start Menu, dan menawarkan shortcut Desktop. Model ONNX dan voice embedding tidak disertakan.
 
+</details>
+
+<a id="teknologi"></a>
+
 ## Teknologi
 
-- Rust
-- eframe dan egui untuk antarmuka
-- ONNX Runtime melalui crate `ort`
-- eSpeak NG untuk fonemisasi
-- Hound dan Rodio untuk WAV dan pemutaran audio
+| Komponen | Fungsi |
+| --- | --- |
+| Rust | Bahasa utama dan runtime aplikasi |
+| `eframe` & `egui` | Antarmuka desktop |
+| `ort` (ONNX Runtime) | Inferensi model Kokoro ONNX lokal |
+| eSpeak NG | Fonemisasi teks |
+| `hound` & `rodio` | Penulisan WAV dan pemutaran audio |
+
+---
+
+<p align="right"><a href="#top">Kembali ke atas &uarr;</a></p>
